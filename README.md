@@ -2,7 +2,7 @@
 
 ![Profile Views](https://komarev.com/ghpvc/?username=ShivarajPatil-21&label=Profile+views&color=007ec6&style=flat-square)
 
-I finished my B.Tech in Computer Science at CHARUSAT (9.18/10 CGPA) and I am applying for an MS in Computer Science for Fall 2027. Most of what I build right now sits around distributed systems, databases, and backend code.
+I finished my B.Tech in Computer Science at CHARUSAT (9.18/10 CGPA) and I am applying for an MS in Computer Science for Fall 2027. Most of what I build sits around distributed systems, databases, and backend code.
 
 I like figuring out what actually happens behind the scenes when an app gets hit with heavy traffic, messages show up late, or a machine suddenly goes down. Building small systems from scratch is how I really learn how things stay in sync and recover from crashes.
 
@@ -34,20 +34,20 @@ I like figuring out what actually happens behind the scenes when an app gets hit
 
 ### Projects I built
 
-#### [Raft KV Store](https://github.com/ShivarajPatil-21/Raft-Kv-Store)
-*Go, React*
-
-I built a replicated key value store in Go with my own version of the Raft protocol. The goal was to actually understand how multiple servers agree on the same data instead of just reading about it in a book. It handles picking a leader, copying logs to a majority of nodes so they stay aligned, saving data to disk so it survives a crash, and taking snapshots so the log file does not keep growing forever. I also added a small React dashboard to watch what the nodes are doing. To test it, I ran 15 crash tests on a three node cluster. The median time to pick a new leader was about 415 milliseconds, and no committed keys were lost.
-
 #### [CollabX](https://github.com/ShivarajPatil-21/CollabX-CRDT-Offline-First-CustomRGA)
-*TypeScript, Next.js, Quill, WebSockets, Redis, PostgreSQL*
+*TypeScript, Next.js, Quill, WebSockets, Redis, PostgreSQL* | [Live App](https://collabx-shivaraj.vercel.app/) | [GitHub Repo](https://github.com/ShivarajPatil-21/CollabX-CRDT-Offline-First-CustomRGA)
 
 CollabX is a collaborative text editor where people can type together with live cursors and keep editing even when their internet drops. Instead of locking the document so only one person can change it at a time, I wrote a custom RGA CRDT that lets every copy sort out edits on its own so everyone ends up with the same text. WebSockets and Redis handle the live updates, and PostgreSQL saves the data. I ran 80 random tests that threw 4,000 edits in the wrong order and cut off the connection in between to make sure every copy still matched at the end.
+
+#### [Raft KV Store](https://github.com/ShivarajPatil-21/Raft-Kv-Store)
+*Go, React* | [GitHub Repo](https://github.com/ShivarajPatil-21/Raft-Kv-Store)
+
+I built a replicated key value store in Go with my own version of the Raft protocol. The goal was to actually understand how multiple servers agree on the same data instead of just reading about it in a book. It handles picking a leader, copying logs to a majority of nodes so they stay aligned, saving data to disk so it survives a crash, and taking snapshots so the log file does not keep growing forever. I also added a small React dashboard to watch what the nodes are doing. To test it, I ran 15 crash tests on a three node cluster. The median time to pick a new leader was about 415 milliseconds, and no committed keys were lost.
 
 #### Distributed Semantic Cache and Stateful Routing
 *Go, Python, Redis*
 
-This was my final year project at CHARUSAT in 2024, built with a teammate. It routes requests across servers in Go and uses Redis to cache past answers based on meaning instead of exact word matches, so similar questions do not repeat the same work. Python handles turning the text into embeddings. Building it gave me a much better feel for how caching, routing, and response time affect each other.
+This was my final year project at CHARUSAT in 2024, built with a teammate. It routes requests across servers in Go and uses Redis to cache past answers based on meaning instead of exact word matches, so similar questions do not repeat the same steps. Python handles turning the text into embeddings. Building it gave me a much better feel for how caching, routing, and response time affect each other.
 
 ### A bit more about me
 
